@@ -1,0 +1,20 @@
+{
+  "name": "mini-message-board",
+  "version": "1.0.0",
+  "description": "This app is meant to display my initial skill into learing Express JS",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3"
+  }
+}
