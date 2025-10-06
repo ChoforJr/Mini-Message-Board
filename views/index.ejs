@@ -6,6 +6,7 @@
     <title>Mini Message Board</title>
   </head>
   <body>
+    <%- include('navbar', {links: links}) %>
     <div>
       <% messages.forEach((message) => { %> <%-
       include('messagesContent',{message: message}); %> <% }); %>
