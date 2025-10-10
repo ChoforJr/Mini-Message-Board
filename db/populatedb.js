@@ -24,7 +24,7 @@ VALUES
 async function main() {
   console.log("seeding...");
   const client = new Client({
-    connectionString: process.argv[2] || process.env.LOCAL_DB_URL,
+    connectionString: process.argv[2] || process.env.DATABASE_URL,
   });
   await client.connect();
   await client.query(SQL);
