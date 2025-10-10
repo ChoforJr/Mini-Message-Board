@@ -1,10 +1,8 @@
 import { Router } from "express";
-import { links } from "../app.js";
+import { createNewMessage } from "../controllers/messages.js";
 
 const newMessageRouter = Router();
 
-newMessageRouter.get("/", (req, res) => {
-  res.render("form", { links: links });
-});
+newMessageRouter.get("/", createNewMessage);
 
 export default newMessageRouter;

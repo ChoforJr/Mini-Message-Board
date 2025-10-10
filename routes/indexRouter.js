@@ -1,23 +1,9 @@
 import { Router } from "express";
-import { links } from "../app.js";
-import { messages } from "../app.js";
+import { addNewMessage, homePageGet } from "../controllers/messages.js";
 
 const indexRouter = Router();
 
-indexRouter.get("/", (req, res) => {
-  res.render("index", {
-    messages: messages,
-    links: links,
-  });
-});
-indexRouter.post("/new", (req, res) => {
-  messages.push({
-    id: messages.length,
-    text: req.body.message,
-    user: req.body.user,
-    added: new Date(),
-  });
-  res.redirect("/");
-});
+indexRouter.get("/", homePageGet);
+indexRouter.post("/new", addNewMessage);
 
 export default indexRouter;

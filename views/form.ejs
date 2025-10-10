@@ -11,14 +11,21 @@
       <form method="POST" action="/new">
         <label>
           User :
-          <input type="text" name="user" />
+          <input type="text" name="user" value="<%= user %>" />
         </label>
         <label>
           Message :
-          <input type="text" name="message" />
+          <input type="text" name="message" value="<%= message %>" />
         </label>
         <button type="submit">Submit</button>
       </form>
     </div>
+    <% if (locals.errors) {%>
+    <ul>
+      <% errors.forEach(function(error) { %>
+      <li><%= error.msg %></li>
+      <% }); %>
+    </ul>
+    <% } %>
   </body>
 </html>

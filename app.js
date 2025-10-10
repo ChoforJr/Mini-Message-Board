@@ -11,26 +11,11 @@ export const links = [
   { href: "new", text: "Create Message form" },
 ];
 
-export const messages = [
-  {
-    id: 0,
-    text: "Hi there!",
-    user: "Amando",
-    added: new Date(),
-  },
-  {
-    id: 1,
-    text: "Hello World!",
-    user: "Charles",
-    added: new Date(),
-  },
-];
-
 app.set("views", path.join(import.meta.dirname, "views"));
 app.set("view engine", "ejs");
 
 app.use(express.urlencoded({ extended: true }));
-app.use("/detail{s}", detailsRouter);
+app.use("/details", detailsRouter);
 app.use("/new", newMessageRouter);
 app.use("/", indexRouter);
 

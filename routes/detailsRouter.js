@@ -1,15 +1,8 @@
 import { Router } from "express";
-import { links } from "../app.js";
-import { messages } from "../app.js";
+import { getMessageByID } from "../controllers/messages.js";
 
 const detailsRouter = Router();
 
-detailsRouter.get("/:id", (req, res) => {
-  const messageId = req.params.id;
-  let message = messages.find((item) => item.id === parseInt(messageId));
-  res.render("details", {
-    message: message,
-  });
-});
+detailsRouter.get("/:id", getMessageByID);
 
 export default detailsRouter;
